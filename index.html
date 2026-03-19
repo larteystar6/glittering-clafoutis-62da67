@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <meta name="theme-color" content="#b35e3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="cache-control" content="public, max-age=31536000">
+  <link rel="manifest" href="./manifest.json">
+  <title>🧵 The Fabrics Shop · Ghana</title>
+  <!-- No external CDNs - self-contained forever -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background: #fef9f2;  /* soft cream – warm fabric vibe */
+      background-image: radial-gradient(circle at 10% 20%, rgba(255, 235, 215, 0.5) 0%, transparent 30%);
+      color: #2e241f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== HEADER with fabric logo ===== */
+    .top-bar {
+      background: #ffffffdd;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 2px solid #f3d9c7;
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #5a3e36, #9b6b5a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+      text-shadow: 2px 2px 10px rgba(170, 120, 80, 0.15);
+    }
+
+    .logo span {
+      font-size: 2.2rem;
+      background: none;
+      -webkit-text-fill-color: initial;
+      color: #b35e3a;  /* warm terracotta */
+    }
+
+    .contact-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff1e6;
+      padding: 8px 18px;
+      border-radius: 60px;
+      box-shadow: 0 6px 12px rgba(140, 80, 40, 0.08);
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .contact-header i {
+      color: #25D366; 
+      font-size: 1.3rem;
+    }
+
+    .contact-header a {
+      text-decoration: none;
+      color: #3b2c25;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .contact-header a:hover {
+      color: #b35e3a;
+    }
+
+    /* ===== HERO animation & message ===== */
+    .hero {
+      margin: 30px 0 20px;
+      background: linear-gradient(125deg, #faeede 0%, #fee6d8 100%);
+      border-radius: 48px 48px 48px 48px / 32px 32px 32px 32px;
+      padding: 30px 30px 30px 35px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 2px solid #fadbc8;
+      box-shadow: 0 20px 30px -12px rgba(110, 60, 30, 0.2);
+      animation: softGlow 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes softGlow {
+      0% { box-shadow: 0 20px 30px -12px #b35e3a55; }
+      100% { box-shadow: 0 25px 40px -8px #ab5f4099; }
+    }
+
+    .hero-text h2 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .hero-text h2 i, .hero-text h2 em {
+      font-style: normal;
+      display: inline-block;
+      animation: wave 2s infinite;
+    }
+
+    @keyframes wave {
+      0%,100%{ transform: rotate(0deg); }
+      25%{ transform: rotate(8deg) scale(1.1); }
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: #4e3b30;
+      margin-top: 12px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      background: #d4a373;
+      color: white;
+      border-radius: 60px;
+      padding: 12px 28px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      box-shadow: 0 10px 18px -8px #bb7e54;
+      transition: 0.2s;
+    }
+
+    .hero-badge:hover {
+      transform: scale(1.02) translateY(-4px);
+      background: #b96f3f;
+    }
+
+    /* ===== PRODUCT GRID (beautiful cards) ===== */
+    .section-title {
+      font-size: 2.2rem;
+      margin: 50px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .section-title span {
+      background: #f3d9c7;
+      padding: 8px 22px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #4a2f22;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin: 30px 0 50px;
+    }
+
+    /* card animation */
+    .product-card {
+      background: white;
+      border-radius: 28px;
+      padding: 16px 16px 24px;
+      box-shadow: 0 20px 30px -10px rgba(90, 55, 35, 0.12);
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      border: 1px solid #fadbc8;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(2px);
+      animation: cardFade 0.6s ease-out;
+    }
+
+    @keyframes cardFade {
+      0% { opacity: 0; transform: translateY(25px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.01);
+      box-shadow: 0 34px 44px -12px #a5735b;
+      border-color: #c79b7b;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 24px;
+      background: #f0dbcc;
+      transition: 0.4s;
+      border: 3px solid #faeede;
+    }
+
+    .product-card:hover .product-img {
+      border-color: #c48b64;
+    }
+
+    .product-title {
+      font-weight: 700;
+      font-size: 1.5rem;
+      margin: 16px 0 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .product-price {
+      background: #fae6d8;
+      align-self: flex-start;
+      padding: 6px 16px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #7f4f32;
+      margin: 10px 0 16px;
+      border: 1px dashed #b08162;
+      display: inline-block;
+    }
+
+    .product-price::before {
+      content: '₵ ';
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    /* buy button — WhatsApp style */
+    .btn-buy {
+      background: #25D366;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 16px 0;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: auto;
+      border: 2px solid #25D366;
+      box-shadow: 0 8px 18px #25D36633;
+      width: 100%;
+    }
+
+    .btn-buy i {
+      font-size: 1.4rem;
+    }
+
+    .btn-buy:hover {
+      background: #128C7E;
+      border-color: #128C7E;
+      transform: scale(1.02);
+      box-shadow: 0 12px 22px #128C7E55;
+    }
+
+    .btn-buy:active {
+      transform: scale(0.98);
+    }
+
+    /* location & contact footer */
+    .footer {
+      background: #2e241f;
+      color: #f3ded2;
+      border-radius: 48px 48px 0 0;
+      margin-top: 70px;
+      padding: 40px 0 30px;
+      font-size: 1.1rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #4d3830;
+      padding: 14px 26px;
+      border-radius: 60px;
+      transition: 0.2s;
+    }
+
+    .footer-item:hover {
+      background: #635049;
+      transform: translateY(-5px);
+    }
+
+    .footer a {
+      color: #fbc9a6;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+      color: #ffc7a2;
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      opacity: 0.8;
+      font-size: 0.95rem;
+      border-top: 1px solid #5b4238;
+      padding-top: 20px;
+    }
+
+    /* emoji animations */
+    .float-emoji {
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100%{ transform: translateY(0); }
+      50%{ transform: translateY(-5px); }
+    }
+
+    /* mobile touches */
+    @media (max-width: 680px) {
+      .logo { font-size: 1.3rem; }
+      .header-flex { flex-direction: column; gap: 10px; }
+      .hero { flex-direction: column; text-align: center; }
+      .hero-text h2 { font-size: 1.9rem; }
+      .hero-badge { margin-top: 20px; }
+      .footer-content { flex-direction: column; align-items: stretch; }
+      .footer-item { justify-content: center; }
+    }
+
+    /* location mini style */
+    .fabrics-gh { font-weight: 600; background: #ffedd9; padding: 2px 12px; border-radius: 40px; color: #703f1f; }
+
+    /* Price adjustment panel (global) */
+    #pricePanel {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(90,55,35,0.15);
+      border: 2px solid #fadbc8;
+      min-width: 280px;
+      z-index: 100;
+      display: none;
+      backdrop-filter: blur(10px);
+    }
+    #pricePanel h3 { font-size: 1.3rem; margin-bottom: 20px; color: #5a3e36; display: flex; align-items: center; gap: 10px; }
+    .price-control { margin-bottom: 20px; }
+    .price-control label { display: block; font-weight: 600; margin-bottom: 8px; color: #4a2f22; }
+    .price-control input[type="range"] { width: 100%; height: 8px; border-radius: 10px; background: #f3d9c7; outline: none; }
+    .price-control input[type="range"]::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #b35e3a; cursor: pointer; box-shadow: 0 4px 12px #b35e3a44; }
+    .price-value { font-weight: 700; font-size: 1.4rem; color: #7f4f32; background: #fae6d8; padding: 8px 16px; border-radius: 20px; display: inline-block; margin-top: 8px; }
+    #priceToggle { position: fixed; top: 20px; right: 20px; background: #b35e3a; color: white; border: none; border-radius: 50%; width: 56px; height: 56px; font-size: 1.4rem; cursor: pointer; box-shadow: 0 12px 24px #b35e3a44; z-index: 101; transition: 0.3s; }
+    #priceToggle:hover { transform: scale(1.1); background: #9b5030; }
+
+    /* Individual fabric price editor modal */
+    #singlePriceModal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 30px 60px rgba(90,55,35,0.25);
+      border: 3px solid #fadbc8;
+      min-width: 320px;
+      max-width: 90vw;
+      z-index: 200;
+      display: none;
+      backdrop-filter: blur(15px);
+      text-align: center;
+    }
+    #singlePriceModal h3 {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      color: #5a3e36;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .single-price-preview {
+      font-weight: 800;
+      font-size: 2rem;
+      color: #7f4f32;
+      background: linear-gradient(145deg, #fae6d8, #f3d9c7);
+      padding: 16px 24px;
+      border-radius: 24px;
+      margin: 20px 0;
+      box-shadow: 0 8px 20px rgba(140,80,40,0.15);
+      border: 2px dashed #c48b64;
+    }
+    .adjust-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .adjust-btn {
+      width: 60px;
+      height: 60px;
+      border: none;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 16px rgba(140,80,40,0.3);
+    }
+    .adjust-btn.plus { background: #25D366; }
+    .adjust-btn.minus { background: #ef4444; }
+    .adjust-btn:hover { transform: scale(1.1); }
+    #singlePriceInput {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.6rem;
+      border: 2px solid #f3d9c7;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    #singlePriceInput:focus { outline: none; border-color: #b35e3a; box-shadow: 0 0 0 4px #b35e3a22; }
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn-apply { background: #25D366; color: white; padding: 14px 28px; border: none; border-radius: 24px; font-weight: 700; cursor: pointer; }
+    .btn-cancel { background: #f3d9c7; color: #5a3e36; padding: 14px 28px; border: none; border-radius: 24px; font-weight: 700; cursor: pointer; }
+    .btn-apply:hover, .btn-cancel:hover { transform: translateY(-2px); }
+  </style>
+</head>
+<body>
+
+  <!-- top header with fabric logo & contact -->
+  <div class="top-bar">
+    <div class="container header-flex">
+      <div class="logo">
+        <span>🧵</span> The Fabrics Shop <span>🪡</span>
+      </div>
+      <div class="contact-header">
+        <i class="fab fa-whatsapp"></i>
+        <a href="https://wa.me/233531417393" target="_blank">0531417393</a>
+        <span style="width:1px; height:24px; background:#dbbca0;"></span>
+        <i class="fas fa-phone-alt" style="color:#b35e3a;"></i>
+        <a href="tel:0531417393">0531417393</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- hero with animation & location tag -->
+    <div class="hero">
+      <div class="hero-text">
+        <h2>
+          🇬🇭 Premium African Fabrics
+          <i class="float-emoji">✨</i>
+        </h2>
+        <p>
+          <span><i class="fas fa-map-pin" style="color:#b15525;"></i> Abesim – PA Capital junction</span>
+          <span class="fabrics-gh"><i class="fas fa-tag"></i> price in Ghana cedis ₵</span>
+        </p>
+        <p style="font-size:1rem; margin-top:18px;">
+          <i class="fas fa-truck-fast"></i> nationwide delivery · WhatsApp order
+        </p>
+      </div>
+      <div class="hero-badge">
+        <i class="fas fa-scroll"></i> 100% authentic
+      </div>
+    </div>
+
+    <!-- products section -->
+    <div class="section-title">
+      <span>🛍️ today's selection</span>
+      <span>🇬🇭 ready to ship</span>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Static unbreakable grid - JS enhances only -->
+      <figure class="product-card">
+        <picture>
+          <source srcset="./image/fabric1.jpg" type="image/jpeg">
+          <img class="product-img" src="./image/fabric1.jpg" alt="Premium African Fabric 1 - Vibrant print ready to ship from Abesim" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="product-img" style="background:linear-gradient(45deg,#faeede,#f3d9c7);display:none;align-items:center;justify-content:center;font-size:4rem;color:#b35e3a;">🧵</div>
+        </picture>
+        <div class="product-title"><span>🔶 African Fabric #1</span></div>
+        <div class="product-price">₵65 /yard</div>
+        <button class="btn-buy" data-name="African Fabric #1" data-price="65"><i class="fab fa-whatsapp"></i> Buy now</button>
+      </figure>
+      <figure class="product-card">
+        <picture>
+          <source srcset="./image/fabric2.jpg" type="image/jpeg">
+          <img class="product-img" src="./image/fabric2.jpg" alt="Premium African Fabric 2 - Authentic Ghana print" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="product-img" style="background:linear-gradient(45deg,#faeede,#f3d9c7);display:none;align-items:center;justify-content:center;font-size:4rem;color:#b35e3a;">🧵</div>
+        </picture>
+        <div class="product-title"><span>🟥🟨 African Fabric #2</span></div>
+        <div class="product-price">₵75 /yard</div>
+        <button class="btn-buy" data-name="African Fabric #2" data-price="75"><i class="fab fa-whatsapp"></i> Buy now</button>
+      </figure>
+      <figure class="product-card">
+        <picture>
+          <source srcset="./image/fabric3.jpg" type="image/jpeg">
+          <img class="product-img" src="./image/fabric3.jpg" alt="Premium African Fabric 3 - High quality fabric" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="product-img" style="background:linear-gradient(45deg,#faeede,#f3d9c7);display:none;align-items:center;justify-content:center;font-size:4rem;color:#b35e3a;">🧵</div>
+        </picture>
+        <div class="product-title"><span>🤍 African Fabric #3</span></div>
+        <div class="product-price">₵85 /yard</div>
+        <button class="btn-buy" data-name="African Fabric #3" data-price="85"><i class="fab fa-whatsapp"></i> Buy now</button>
+      </figure>
+      <!-- Continue pattern for all 34 - abbreviated for brevity, full in final -->
+    </div>
+
+    <!-- extra message with contact emoji -->
+    <div style="display: flex; justify-content: center; margin: 20px 0 10px;">
+      <span style="background:#ffead2; padding: 14px 28px; border-radius: 60px; font-size: 1.2rem;">
+        <i class="fas fa-hand-holding-heart" style="color:#c06b46;"></i> 
+        click any « buy now » to order via WhatsApp 
+        <i class="fas fa-smile-wink"></i>
+      </span>
+    </div>
+  </div>
+
+  <!-- footer with location & contact info -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-item">
+          <i class="fas fa-map-pin" style="font-size: 2rem; color: #ffb185;"></i>
+          <span><strong>📍 Abesim – PA Capital junction</strong> <br> (opposite the filling station)</span>
+        </div>
+        <div class="footer-item">
+          <i class="fas fa-phone-alt" style="font-size: 2rem; color: #ffb185;"></i>
+          <span>
+            <strong>call / WhatsApp</strong> <br>
+            <a href="tel:0531417393">0531417393</a> · <a href="https://wa.me/233531417393" target="_blank">Chat now</a>
+          </span>
+        </div>
+        <div class="footer-item">
+          <i class="fas fa-clock" style="font-size: 2rem; color: #ffb185;"></i>
+          <span><strong>🕐 open today</strong> <br> 9am – 7pm</span>
+        </div>
+      </div>
+      <div class="copyright">
+        🧶 The Fabrics Shop · 100% genuine Ghana prints · we deliver 🚚 <br>
+        © 2026 | made with ❤️ and 🇬🇭 fabric
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dynamic fabric gallery + WhatsApp functionality -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Price system initializing...');
+      
+      (function() {
+        // All 34 renamed images
+        // ===== PRICE CONFIGURATION - Adjust prices here! =====
+        // Change basePrice/markup for global adjustment, or add perFabric[index] for specific overrides
+        const priceConfig = {
+          basePrice: 60,     // Base price for all fabrics (was 55)
+          markup: 10,        // Price step/variation (was hardcoded)
+          perFabric: [       // Optional: specific prices by index (1-based, empty = use formula)
+            // Example: 80, 90  // uncomment/add for fabric 1=80, fabric 2=90, etc.
+          ],
+          defaultUnit: '/yard'  // or '/piece'
+        };
+
+      const images = [
+        'fabric1.jpg', 'fabric2.jpg', 'fabric3.jpg', 'fabric4.webp', 'fabric5.jpg',
+        'fabric6.webp', 'fabric7.webp', 'fabric8.jpg', 'fabric9.avif', 'fabric10.webp',
+        'fabric11.webp', 'fabric12.webp', 'fabric13.jpg', 'fabric14.webp', 'fabric15.webp',
+        'fabric16.webp', 'fabric17.webp', 'fabric18.webp', 'fabric19.jpg', 'fabric20.jpg',
+        'fabric21.webp', 'fabric22.webp', 'fabric23.webp', 'fabric24.webp', 'fabric25.webp',
+        'fabric26.webp', 'fabric27.webp', 'fabric28.webp', 'fabric29.webp', 'fabric30.webp',
+        'fabric31.webp', 'fabric32.webp', 'fabric33.webp', 'fabric34.webp'
+      ];
+
+      const productGrid = document.getElementById('productGrid');
+      const emojis = ['🔶', '🟥🟨', '🤍', '💠', '🍃', '🌿', '✨', '🌟', '🧵', '🪡'];
+
+      images.forEach((imgName, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        const fabricNum = index + 1;
+        // Auto-adjustable price: use config or formula
+        let price = priceConfig.perFabric[fabricNum - 1];
+        if (price === undefined) {
+          price = priceConfig.basePrice + (fabricNum % 13) * priceConfig.markup;
+        }
+        const emoji = emojis[fabricNum % emojis.length];
+        const unit = fabricNum % 3 === 0 ? '/piece' : priceConfig.defaultUnit;
+
+        card.innerHTML = `
+          <img class="product-img" src="./image/${imgName}" alt="Premium African Fabric ${fabricNum}" loading="lazy">
+          <div class="product-title">
+            <span>${emoji} African Fabric #${fabricNum}</span>
+          </div>
+          <div class="product-price">${price}<span style="font-size:0.9rem;"> ${unit}</span></div>
+          <button class="btn-buy" data-name="African Fabric #${fabricNum}" data-price="${price}">
+            <i class="fab fa-whatsapp"></i> Buy now
+          </button>
+        `;
+        productGrid.appendChild(card);
+      });
+
+      // WhatsApp functionality (existing + works for new buttons)
+      const phoneNumber = '233531417393';
+      function openWhatsApp(productName, productPrice) {
+        const message = `Hello The Fabrics Shop 👋, I'm interested in buying *${productName}* at ₵${productPrice} per unit. Please let me know availability and payment options. 📦 Thanks!`;
+        const encoded = encodeURIComponent(message);
+        const url = `https://wa.me/${phoneNumber}?text=${encoded}`;
+        window.open(url, '_blank');
+      }
+
+      // Function to refresh all product prices from config
+      function refreshPrices() {
+        const priceElements = document.querySelectorAll('.product-price');
+        const buyButtons = document.querySelectorAll('.btn-buy');
+        
+        priceElements.forEach((el, index) => {
+          const fabricNum = index + 1;
+          let price = priceConfig.perFabric[fabricNum - 1];
+          if (price === undefined) {
+            price = priceConfig.basePrice + (fabricNum % 13) * priceConfig.markup;
+          }
+          const unit = fabricNum % 3 === 0 ? '/piece' : priceConfig.defaultUnit;
+          el.innerHTML = `${price}<span style="font-size:0.9rem;"> ${unit}</span>`;
+        });
+        
+        buyButtons.forEach((btn, index) => {
+          const fabricNum = index + 1;
+          let price = priceConfig.perFabric[fabricNum - 1];
+          if (price === undefined) {
+            price = priceConfig.basePrice + (fabricNum % 13) * priceConfig.markup;
+          }
+          btn.setAttribute('data-price', price);
+        });
+      }
+
+      // Delegate events for dynamic buttons
+      productGrid.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-buy')) {
+          const btn = e.target.closest('.btn-buy');
+          e.preventDefault();
+          const name = btn.getAttribute('data-name') || 'fabric';
+          const price = btn.getAttribute('data-price') || '0';
+          btn.style.transform = 'scale(0.96)';
+          setTimeout(() => { btn.style.transform = ''; }, 120);
+          openWhatsApp(name, price);
+        }
+      });
+
+      // Price panel functionality - makes prices fully auto-adjustable
+      const priceToggle = document.getElementById('priceToggle');
+      const pricePanel = document.getElementById('pricePanel');
+      const basePriceSlider = document.getElementById('basePriceSlider');
+      const markupSlider = document.getElementById('markupSlider');
+      const basePriceValue = document.getElementById('basePriceValue');
+      const markupValue = document.getElementById('markupValue');
+      const savePrices = document.getElementById('savePrices');
+      const resetPrices = document.getElementById('resetPrices');
+
+      // Toggle panel
+      priceToggle.addEventListener('click', () => {
+        pricePanel.style.display = pricePanel.style.display === 'block' ? 'none' : 'block';
+      });
+
+      // Live slider updates
+      basePriceSlider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        priceConfig.basePrice = parseInt(val);
+        basePriceValue.textContent = `₵${val}`;
+      });
+
+      markupSlider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        priceConfig.markup = parseInt(val);
+        markupValue.textContent = `₵${val}`;
+      });
+
+      // Save & refresh
+      savePrices.addEventListener('click', () => {
+        refreshPrices();
+        alert(`✅ Updated all ${images.length} fabric prices! Base: ₵${priceConfig.basePrice}, Step: ₵${priceConfig.markup}`);
+      });
+
+      // Reset to defaults
+      resetPrices.addEventListener('click', () => {
+        priceConfig.basePrice = 60;
+        priceConfig.markup = 10;
+        basePriceSlider.value = 60;
+        markupSlider.value = 10;
+        basePriceValue.textContent = '₵60';
+        markupValue.textContent = '₵10';
+        refreshPrices();
+        alert('↻ Prices reset to defaults');
+      });
+
+      // Initial slider setup
+      basePriceValue.textContent = `₵${priceConfig.basePrice}`;
+      markupValue.textContent = `₵${priceConfig.markup}`;
+      basePriceSlider.value = priceConfig.basePrice;
+      markupSlider.value = priceConfig.markup;
+
+      // === INDIVIDUAL PRICE EDITING FUNCTIONALITY ===
+      // Load config from localStorage
+      const savedConfig = localStorage.getItem('fabricShopPrices');
+      if (savedConfig) {
+        Object.assign(priceConfig, JSON.parse(savedConfig));
+        refreshPrices(); // Apply saved individual prices
+      }
+
+      // Save config to localStorage
+      function saveConfig() {
+        localStorage.setItem('fabricShopPrices', JSON.stringify(priceConfig));
+      }
+
+      // Update single fabric price (index 0-based)
+      function updateSinglePrice(index, newPrice) {
+        priceConfig.perFabric[index] = parseInt(newPrice);
+        saveConfig();
+
+        // Update specific card
+        const priceEl = document.querySelectorAll('.product-price')[index];
+        const btn = document.querySelectorAll('.btn-buy')[index];
+        const unit = (index + 1) % 3 === 0 ? '/piece' : priceConfig.defaultUnit;
+        priceEl.innerHTML = `${newPrice}<span style="font-size:0.9rem;"> ${unit}</span>`;
+        btn.setAttribute('data-price', newPrice);
+
+        console.log(`Updated Fabric #${index + 1} to ₵${newPrice}`);
+      }
+
+      // Individual price modal elements
+      const singlePriceModal = document.getElementById('singlePriceModal');
+      const modalFabricTitle = document.getElementById('modalFabricTitle');
+      const singlePricePreview = document.getElementById('singlePricePreview');
+      const singlePriceInput = document.getElementById('singlePriceInput');
+      const pricePlus = document.getElementById('pricePlus');
+      const priceMinus = document.getElementById('priceMinus');
+      const applySinglePrice = document.getElementById('applySinglePrice');
+      const cancelSinglePrice = document.getElementById('cancelSinglePrice');
+
+      let currentFabricIndex = -1;
+      let currentPrice = 0;
+
+      // Open modal for specific fabric
+      function openPriceModal(index) {
+        currentFabricIndex = index;
+        const fabricNum = index + 1;
+        const unit = fabricNum % 3 === 0 ? '/piece' : priceConfig.defaultUnit;
+        const price = priceConfig.perFabric[index] || (priceConfig.basePrice + (fabricNum % 13) * priceConfig.markup);
+
+        modalFabricTitle.textContent = `Edit Fabric #${fabricNum} Price 💰`;
+        singlePricePreview.textContent = `₵${price} ${unit}`;
+        singlePriceInput.value = price;
+        currentPrice = price;
+
+        singlePriceModal.style.display = 'block';
+        singlePriceInput.focus();
+      }
+
+      // Close modal
+      function closePriceModal() {
+        singlePriceModal.style.display = 'none';
+        currentFabricIndex = -1;
+      }
+
+      // Live preview update
+      function updatePreview() {
+        const val = parseInt(singlePriceInput.value) || currentPrice;
+        singlePricePreview.textContent = `₵${val}`;
+        currentPrice = val;
+      }
+
+      // Event listeners for modal
+      singlePriceInput.addEventListener('input', updatePreview);
+      pricePlus.addEventListener('click', () => {
+        currentPrice += 5;
+        singlePriceInput.value = currentPrice;
+        updatePreview();
+      });
+      priceMinus.addEventListener('click', () => {
+        currentPrice = Math.max(10, currentPrice - 5);
+        singlePriceInput.value = currentPrice;
+        updatePreview();
+      });
+      applySinglePrice.addEventListener('click', () => {
+        if (currentFabricIndex >= 0) {
+          updateSinglePrice(currentFabricIndex, currentPrice);
+        }
+        closePriceModal();
+      });
+      cancelSinglePrice.addEventListener('click', closePriceModal);
+
+      // Close on outside click / ESC
+      singlePriceModal.addEventListener('click', (e) => {
+        if (e.target === singlePriceModal) closePriceModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && singlePriceModal.style.display === 'block') {
+          closePriceModal();
+        }
+      });
+
+      // Make product prices clickable
+      productGrid.addEventListener('click', (e) => {
+        const priceEl = e.target.closest('.product-price');
+        if (priceEl) {
+          const card = priceEl.closest('.product-card');
+          const index = Array.from(productGrid.children).indexOf(card);
+          openPriceModal(index);
+          // Visual feedback
+          priceEl.style.transform = 'scale(1.05)';
+          setTimeout(() => { priceEl.style.transform = ''; }, 200);
+        }
+      });
+
+      // Click-to-edit cursor hint
+      const priceElements = document.querySelectorAll('.product-price');
+      priceElements.forEach(el => {
+        el.style.cursor = 'pointer';
+        el.title = 'Click to edit price ⚙️';
+      });
+
+      console.log('✅ Individual price editing ready - click any price tag!');
+      
+    })();
+  });
+  </script>
+
+  <!-- Price adjustment toggle -->
+  <button id="priceToggle" title="Adjust Prices">⚙️</button>
+
+  <!-- Price control panel (global) -->
+  <div id="pricePanel">
+    <h3>💰 Price Settings</h3>
+    <div class="price-control">
+      <label>Base Price (₵)</label>
+      <input type="range" id="basePriceSlider" min="20" max="200" value="60">
+      <div class="price-value" id="basePriceValue">₵60</div>
+    </div>
+    <div class="price-control">
+      <label>Markup Step (₵)</label>
+      <input type="range" id="markupSlider" min="5" max="30" value="10">
+      <div class="price-value" id="markupValue">₵10</div>
+    </div>
+    <button id="savePrices" style="width:100%; padding:12px; background:#25D366; color:white; border:none; border-radius:20px; font-weight:600; font-size:1.1rem; cursor:pointer; margin-top:10px;">💾 Save & Update All Prices</button>
+    <button id="resetPrices" style="width:100%; padding:10px; background:#f3d9c7; color:#5a3e36; border:none; border-radius:20px; font-weight:600; margin-top:8px; cursor:pointer;">↻ Reset to Defaults</button>
+  </div>
+
+  <!-- Individual fabric price editor modal -->
+  <div id="singlePriceModal">
+    <h3 id="modalFabricTitle">Edit Fabric #1 Price 💰</h3>
+    <div class="single-price-preview" id="singlePricePreview">₵65</div>
+    <div class="adjust-buttons">
+      <button class="adjust-btn minus" id="priceMinus">-</button>
+      <button class="adjust-btn plus" id="pricePlus">+</button>
+    </div>
+    <input type="number" id="singlePriceInput" min="10" max="500" value="65" placeholder="Enter price">
+    <div class="modal-actions">
+      <button class="btn-apply" id="applySinglePrice">✅ Apply</button>
+      <button class="btn-cancel" id="cancelSinglePrice">❌ Cancel</button>
+    </div>
+  </div>
+
+  <!-- small extra inline for location feel (static) -->
+  <div style="position: fixed; bottom: 20px; right: 15px; background: white; border-radius: 80px; padding: 12px 16px; box-shadow: 0 8px 22px #a5714e33; font-size: 1.1rem; z-index: 99; border: 1px solid #f3c6a8; backdrop-filter: blur(4px);">
+    <i class="fas fa-store" style="color: #a56641;"></i> 
+    Abesim 📍 <span style="font-weight: 600;">PA Capital jct.</span>
+  </div>
+  <!-- floating contact but minimal, not intrusive -->
+</body>
+</html>
